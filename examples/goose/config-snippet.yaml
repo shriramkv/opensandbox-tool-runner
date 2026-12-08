@@ -1,0 +1,17 @@
+# Add this under `extensions:` in ~/.config/goose/config.yaml
+# (or use `goose configure` > Add Extension > Command-line Extension with the same command).
+extensions:
+  opensandbox:
+    enabled: true
+    type: stdio
+    name: opensandbox
+    cmd: osb-runner
+    args:
+      - --policy
+      - /absolute/path/to/opensandbox-tool-runner/policies/default.json
+      - --audit
+      - /absolute/path/to/osb-audit.jsonl
+      - serve-mcp
+    envs:
+      OPEN_SANDBOX_DOMAIN: localhost:8080
+    timeout: 300

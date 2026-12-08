@@ -1,0 +1,19 @@
+{
+  "image": "python:3.11-slim",
+  "command_timeout_seconds": 30,
+  "sandbox_ttl_seconds": 900,
+  "resources": {"cpu": "1", "memory": "1Gi"},
+  "network": {
+    "default": "deny",
+    "allow": ["pypi.org", "files.pythonhosted.org"]
+  },
+  "commands": {
+    "allow": ["python", "python3", "pip", "pytest", "ls", "cat", "head", "tail", "wc", "grep",
+              "find", "echo", "sort", "uniq", "cut", "sed", "awk", "mkdir", "touch", "cp", "mv",
+              "diff", "pwd", "env", "date", "tar", "unzip", "git"],
+    "deny_patterns": ["\\bpip\\s+install\\b[^|;&]*--index-url\\b"]
+  },
+  "max_output_bytes": 20000,
+  "max_code_bytes": 100000,
+  "env": {"PYTHONUNBUFFERED": "1"}
+}

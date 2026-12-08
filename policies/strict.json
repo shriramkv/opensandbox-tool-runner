@@ -1,0 +1,14 @@
+{
+  "image": "python:3.11-slim",
+  "command_timeout_seconds": 15,
+  "sandbox_ttl_seconds": 300,
+  "resources": {"cpu": "0.5", "memory": "512Mi"},
+  "network": {"default": "deny", "allow": []},
+  "commands": {
+    "allow": ["python", "python3", "ls", "cat", "head", "tail", "wc", "grep", "echo"],
+    "deny_patterns": ["\\bpip\\b", "\\bgit\\b"]
+  },
+  "max_output_bytes": 8000,
+  "max_code_bytes": 20000,
+  "env": {}
+}

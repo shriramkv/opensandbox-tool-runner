@@ -1,0 +1,19 @@
+version: 1.0.0
+title: Sandboxed data task
+description: Analyse a CSV with Python, running every command inside OpenSandbox instead of on your machine.
+instructions: |
+  You run all code through the opensandbox extension tools (run_python, run_command).
+  Never use any other tool to execute code on the user's machine.
+  If a call is BLOCKED by the sandbox policy, explain why and choose a different approach.
+  Call sandbox_policy first to learn which commands and network hosts are allowed.
+prompt: |
+  Generate a synthetic CSV of 200 pump vibration readings (columns: pump_id, velocity_mm_s),
+  then report the mean, the maximum and the five pumps with the highest readings.
+  Do all of this inside the sandbox.
+extensions:
+  - type: stdio
+    name: opensandbox
+    cmd: osb-runner
+    args: ["--policy", "policies/default.json", "--audit", "osb-audit.jsonl", "serve-mcp"]
+    timeout: 300
+    description: Runs shell commands and Python inside an isolated OpenSandbox container behind a policy
